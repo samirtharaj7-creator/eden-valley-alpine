@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eden Valley Institute of Wellness — Alpine</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A homepage design concept for a wellness and lifestyle center in a mountain valley. Visitors browse a photo slideshow, a drawn valley trail of the 14-day stay, program cards, a tabbed look at meals and therapies, a history timeline and a contact form. Forest green, cream and gold with serif headings.">
+<meta name="description" content="Eden Valley Institute of Wellness: a natural remedies wellness center and school in a quiet valley among the foothills of the Colorado Rockies. 14-day live-in wellness programs since 1962.">
+<meta name="theme-color" content="#26371f">
+<link rel="preload" as="image" href="images/DJI_20250529191036_0129_D.jpg">
+<style>
+/* Brand colours (2026 refinement): Eden Green #698653, Leaf Green #91AB7D, Valley Blue #6E9FA8, Sunrise Gold #E6BC65.
+   Type: the reader's own system faces only, New York for display, SF Pro for text. */
+:root{
+ --eden:#698653;--eden-dk:#4f6a3d;--pine:#26371f;--pine-2:#33482a;--leaf:#91AB7D;--blue:#6E9FA8;--blue-dk:#2f5961;--gold:#E6BC65;--gold-dk:#85601a;
+ --cream:#f8f6ef;--paper:#fffefb;--ink:#1f2a1a;--mute:#4d5847;--rule:rgba(38,55,31,.14);
+ --on-pine:#f3f1e8;--on-pine-mute:#c9d2bf;--rule-pine:rgba(243,241,232,.16);
+ --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
+ --sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+ --wrap:min(1240px,calc(100% - 48px));
+ --ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--eden) var(--cream);accent-color:var(--eden);caret-color:var(--eden)}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px}
+::selection{background:var(--leaf);color:var(--pine)}
+.dark ::selection,.hero ::selection{background:var(--gold);color:var(--pine)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-dk);outline-offset:3px;border-radius:4px}
+.dark :focus-visible,.hero :focus-visible{outline-color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.018em;line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{width:var(--wrap);margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{scroll-margin-top:78px}
+.tnum{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid transparent;cursor:pointer;font-size:15px;font-weight:500;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);color:#2b1f05}.btn.gold:hover{background:#efcb80}
+.btn.pine{background:var(--pine);color:var(--on-pine)}.btn.pine:hover{background:var(--pine-2)}
+.btn.clear{color:#fff;border-color:rgba(255,255,255,.6)}.btn.clear:hover{background:#fff;color:var(--pine);border-color:#fff}
+.btn.outline{color:var(--pine);border-color:var(--pine)}.btn.outline:hover{background:var(--pine);color:var(--on-pine)}
+.arrow{display:inline-block;transition:transform .3s var(--ease)}
+a:hover .arrow{transform:translateX(4px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:var(--cream);border-bottom:1px solid var(--rule)}
+nav .wrap{height:76px;display:flex;align-items:center;gap:32px}
+nav .logo img{height:44px;width:auto}
+.links{display:flex;align-items:center;gap:36px;margin-left:auto}
+nav ul{list-style:none;display:flex;gap:32px;font-size:15px;color:var(--mute)}
+nav ul a{padding:6px 0;background:linear-gradient(var(--gold),var(--gold)) left bottom/0 1.5px no-repeat;transition:color .2s,background-size .3s var(--ease)}
+nav ul a:hover{color:var(--ink);background-size:100% 1.5px}
+nav .btn{min-height:42px;padding:0 22px;font-size:14px}
+.burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--pine);margin:5px auto;transition:transform .25s,opacity .25s}
+nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .burger span:nth-child(2){opacity:0}
+nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero: four slides (campus, care, education, community); crossfade with a slow drift */
+.hero{position:relative;height:calc(100svh - 76px);min-height:620px;max-height:960px;overflow:hidden;background:var(--pine);color:#fff}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity 1.1s var(--ease),visibility 0s 1.1s}
+.slide.on{opacity:1;visibility:visible;transition:opacity 1.1s var(--ease),visibility 0s}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s linear}
+.slide.on>img{transform:scale(1)}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,35,19,.6) 0%,rgba(24,35,19,.45) 40%,rgba(24,35,19,.86) 100%)}
+.slide.low{place-items:end center}
+.slide.low .in{padding-bottom:72px}
+.slide.low .title{font-size:clamp(40px,5.6vw,76px);margin-bottom:16px}
+.slide.low .lead{margin-bottom:28px}
+.slide.low:after{background:linear-gradient(180deg,rgba(24,35,19,.35) 0%,rgba(24,35,19,.1) 30%,rgba(24,35,19,.55) 58%,rgba(24,35,19,.94) 100%)}
+.slide .in{position:relative;z-index:1;text-align:center;max-width:980px;padding:0 24px 40px}
+.slide .in>*{transform:translateY(18px);opacity:0;transition:transform 1s var(--ease),opacity 1s var(--ease)}
+.slide.on .in>*{transform:none;opacity:1}
+.slide.on .in>:nth-child(2){transition-delay:.12s}.slide.on .in>:nth-child(3){transition-delay:.24s}
+.hero .title{font-family:var(--serif);font-weight:400;letter-spacing:-.018em;font-size:clamp(42px,6.6vw,88px);line-height:1.04;margin-bottom:24px;text-wrap:balance;text-shadow:0 2px 30px rgba(10,16,8,.4)}
+.hero .title span{color:var(--gold)}
+.hero .lead{font-size:clamp(17px,1.5vw,20px);color:rgba(255,255,255,.92);max-width:34em;margin:0 auto 38px;text-shadow:0 1px 16px rgba(10,16,8,.5)}
+.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.arrows{position:absolute;z-index:3;left:0;right:0;top:50%;display:flex;justify-content:space-between;padding:0 max(16px,calc((100% - 1320px)/2));pointer-events:none}
+.arrows button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(20,30,16,.25);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.arrows button:hover{background:#fff;color:var(--pine);border-color:#fff}
+.arrows svg{width:20px;height:20px}
+
+/* approach: the stay as a trail through the valley, arrive to home */
+.approach{position:relative;padding:112px 0 0;background:linear-gradient(180deg,var(--cream) 0%,#eef1e6 55%,#e3ebdc 100%);overflow:hidden}
+.approach .head{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:end}
+.approach h2{font-size:clamp(40px,4.8vw,64px);color:var(--pine)}
+.approach .head p{font-size:18px;color:var(--mute);max-width:32em}
+.approach .head a{display:inline-block;margin-top:16px;font-weight:600;color:var(--pine);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;text-underline-offset:6px}
+.trail{position:relative;height:clamp(540px,46vw,700px);margin-top:12px}
+.trail>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ridge-far{fill:#c9d9db}.ridge-mid{fill:#d2e0c4}.ridge-near{fill:#bfd2ac}
+.path-bed{fill:none;stroke:rgba(255,255,255,.75);stroke-width:14;stroke-linecap:round}
+.path{fill:none;stroke:var(--gold-dk);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2 9}
+.path-draw{fill:none;stroke:var(--eden);stroke-width:3;stroke-linecap:round}
+.stops{list-style:none}
+.stop{position:absolute;width:0;height:0;opacity:1;transition:opacity .6s var(--ease)}
+.trail.pre .stop{opacity:0}
+.stop .mk{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--eden-dk);display:grid;place-items:center;box-shadow:0 0 0 5px rgba(255,255,255,.6),0 10px 20px -10px rgba(38,55,31,.6)}
+.stop .mk svg{width:22px;height:22px}
+.stop.home .mk{background:var(--gold);color:#2b1f05}
+.stop .lb{position:absolute;left:-95px;width:190px;text-align:center}
+.stop.up .lb{bottom:36px}.stop.dn .lb{top:36px}
+.stop h3{font-size:20px;color:var(--pine);line-height:1.2;margin-bottom:3px}
+.stop p{font-size:14px;color:#3f4b39;line-height:1.45}
+
+/* programs */
+.programs{padding:112px 0;background:var(--paper);border-top:1px solid var(--rule)}
+.programs h2{font-size:clamp(36px,4.2vw,54px);color:var(--pine);margin-bottom:56px;max-width:14ch}
+.cards{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:28px;align-items:stretch}
+.card{border-radius:18px;overflow:hidden;border:1px solid var(--rule);background:var(--cream);display:flex;flex-direction:column;transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+.card:hover{box-shadow:0 24px 48px -28px rgba(38,55,31,.45);transform:translateY(-3px)}
+.card .ph{aspect-ratio:16/10;overflow:hidden;background:var(--pine-2)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .ph img{transform:scale(1.04)}
+.card .bd{padding:30px 30px 32px;display:flex;flex-direction:column;flex:1}
+.card .meta{font-size:14px;color:var(--eden-dk);font-weight:600;margin-bottom:8px}
+.card h3{font-size:28px;color:var(--pine);margin-bottom:12px}
+.card p{font-size:15px;color:var(--mute);margin-bottom:22px}
+.card ul{list-style:none;font-size:15px;margin-bottom:30px;flex:1;display:grid;gap:10px;align-content:start}
+.card li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.card li svg{width:16px;height:16px;margin-top:4px;color:var(--eden-dk)}
+.card .btn{width:100%}
+.card.feat{background:var(--pine);color:var(--on-pine);border-color:var(--pine)}
+.card.feat .meta{color:var(--gold)}
+.card.feat h3{color:#fff}.card.feat p{color:var(--on-pine-mute)}
+.card.feat li svg{color:var(--gold)}
+
+/* your stay */
+.stay{padding:112px 0;border-top:1px solid var(--rule)}
+.stay .top{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:end;margin-bottom:40px}
+.stay h2{font-size:clamp(36px,4.2vw,54px);color:var(--pine)}
+.stay .top p{color:var(--mute);font-size:17px;max-width:34em}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:32px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;padding:14px 22px 16px;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;position:relative;transition:color .2s}
+.tabs button:after{content:"";position:absolute;left:22px;right:22px;bottom:-1px;height:2px;background:var(--pine);transform:scaleX(0);transition:transform .35s var(--ease)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--pine);font-weight:600}
+.tabs button[aria-selected="true"]:after{transform:scaleX(1)}
+.panel{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
+.panel .ph{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--pine-2)}
+.panel .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .3s var(--ease)}
+.panel .tx{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.panel.swap .tx{opacity:0;transform:translateY(6px)}.panel.swap .ph img{opacity:0}
+.panel h3{font-size:clamp(28px,2.8vw,38px);color:var(--pine);margin-bottom:16px}
+.panel p{color:var(--mute);font-size:17px;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{padding:6px 14px;border-radius:999px;background:rgba(110,159,168,.15);color:var(--blue-dk);font-size:14px}
+.conds{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule);font-size:17px;color:var(--mute);max-width:56em}
+.conds b{color:var(--pine);font-weight:600}
+
+/* story */
+.dark{background:var(--pine);color:var(--on-pine)}
+.story{padding:120px 0 112px}
+.story blockquote{max-width:20em;margin:0 0 88px;font-family:var(--serif);font-size:clamp(32px,4vw,54px);line-height:1.3;letter-spacing:-.015em;text-indent:-.42em}
+.story blockquote cite{display:block;margin-top:24px;text-indent:0;font-family:var(--sans);font-style:normal;font-size:15px;letter-spacing:0;color:var(--on-pine-mute)}
+.line{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative;padding-top:36px}
+.line:before{content:"";position:absolute;top:6px;left:0;right:0;height:1px;background:var(--rule-pine)}
+.line li{position:relative}
+.line li:before{content:"";position:absolute;top:-36px;left:0;width:13px;height:13px;border-radius:50%;background:var(--pine);border:2px solid var(--gold)}
+.line b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--gold);margin-bottom:8px}
+.line p{font-size:15px;color:var(--on-pine-mute);max-width:24em}
+.story .now{margin-top:72px;font-size:18px;color:var(--on-pine-mute);max-width:40em}
+.story .now b{color:var(--on-pine);font-weight:600}
+
+/* consult */
+.consult{padding:120px 0}
+.consult .wrap{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.consult h2{font-size:clamp(36px,4.2vw,54px);color:var(--pine);margin-bottom:20px}
+.consult .side p{color:var(--mute);font-size:17px;margin-bottom:28px;max-width:28em}
+.calls{list-style:none;border-top:1px solid var(--rule)}
+.calls li{padding:16px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;font-size:15px;color:var(--mute)}
+.calls a{color:var(--pine);font-weight:600}
+.calls a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+form{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+label{display:grid;gap:7px;font-size:14px;font-weight:600;color:var(--ink)}
+label.full{grid-column:1/-1}
+label small{font-weight:400;color:var(--mute)}
+input,select{min-height:50px;padding:0 16px;border-radius:12px;border:1px solid rgba(38,55,31,.24);background:var(--cream);font-size:16px;font-weight:400;color:var(--ink);width:100%;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover{border-color:rgba(38,55,31,.45)}
+input:focus,select:focus{outline:none;border-color:var(--eden);box-shadow:0 0 0 3px rgba(105,134,83,.2)}
+input:user-invalid,input.touched:invalid{border-color:#a8442e;box-shadow:0 0 0 3px rgba(168,68,46,.14)}
+.err{display:none;font-weight:400;font-size:13px;color:#8e3622}
+input:user-invalid+.err,input.touched:invalid+.err{display:block}
+form .btn{grid-column:1/-1;margin-top:6px}
+.ok{grid-column:1/-1;display:none;padding:18px;border-radius:12px;background:rgba(145,171,125,.2);color:var(--pine);font-size:15px}
+.ok.show{display:block}
+
+/* footer */
+footer.site{padding:80px 0 36px;color:var(--on-pine-mute);font-size:15px;border-top:1px solid var(--rule-pine)}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:64px}
+.fgrid img{height:100px;width:auto;margin-bottom:18px}
+.fgrid h2{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;color:var(--on-pine);margin-bottom:14px}
+.fgrid p{margin-bottom:6px}
+.fgrid a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.legal{border-top:1px solid var(--rule-pine);padding-top:24px;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+ .approach{padding-bottom:72px}
+ .approach .head{grid-template-columns:1fr;gap:20px}
+ .trail>svg{display:none}
+ .stops{position:relative;width:var(--wrap);margin:0 auto;padding-left:62px}
+ .stops:before{content:"";position:absolute;left:22px;top:20px;bottom:20px;border-left:2.5px dotted var(--gold-dk)}
+ .trail{height:auto;margin-top:40px}
+ .stop{position:relative;left:auto!important;top:auto!important;width:auto;height:auto;margin:0 0 26px}
+ .stop .mk{left:-63px;top:-2px}
+ .stop .lb,.stop.up .lb,.stop.dn .lb{position:static;width:auto;text-align:left}
+ .trail.pre .stop{opacity:1}
+}
+/* tablet */
+@media (max-width:980px){
+ .stay .top,.consult .wrap{grid-template-columns:1fr;gap:40px}
+ .cards{grid-template-columns:1fr;max-width:600px}
+ .panel{grid-template-columns:1fr;gap:28px}
+ .line{grid-template-columns:repeat(2,1fr);row-gap:56px}
+ .line:before{display:none}
+ .line li{padding-top:28px;border-top:1px solid var(--rule-pine)}
+ .line li:before{top:-7px}
+ .line{padding-top:0}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+/* phone */
+@media (max-width:760px){
+ .links{display:none}
+ .burger{display:block}
+ nav.open .links{display:flex;flex-direction:column;align-items:stretch;gap:20px;position:absolute;top:76px;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--rule);padding:8px 24px 24px;box-shadow:0 24px 32px -24px rgba(38,55,31,.35)}
+ nav.open ul{flex-direction:column;gap:0;font-size:17px;color:var(--ink)}
+ nav.open ul a{display:block;padding:14px 0;border-bottom:1px solid var(--rule);background:none}
+ .slide{padding-bottom:40px}
+ .slide .in{padding:0 24px 20px}
+ .slide.low .in{padding-bottom:20px}
+ .slide.low .ctas .btn.clear{display:none}
+ .hero .ctas .btn{width:100%}
+ .arrows{display:none}
+ .approach,.programs,.stay,.story,.consult{padding:80px 0}
+ .line{grid-template-columns:1fr;row-gap:40px}
+ .story blockquote{margin-bottom:64px}
+ form{grid-template-columns:1fr;padding:26px 20px}
+ .fgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="#top"><img src="assets/logo-h.png" alt="Eden Valley Institute of Wellness" width="190" height="44"></a>
+  <div class="links">
+   <ul>
+    <li><a href="#approach">Your stay</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#story">Our story</a></li>
+    <li><a href="#consult">Contact</a></li>
+   </ul>
+   <a class="btn pine" href="#consult">Book a discovery call</a>
+  </div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav" onclick="toggleNav()"><span></span><span></span><span></span></button>
+ </div>
+</nav>
+
+<main>
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="Eden Valley at a glance">
+ <div class="slides" id="slides" aria-live="polite">
+  <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 4: Campus">
+   <img src="images/DJI_20250529191036_0129_D.jpg" alt="The Eden Valley campus in its valley among the Colorado foothills" fetchpriority="high">
+   <div class="in">
+    <h1 class="title">Restore your health in the <span>quiet of the valley</span></h1>
+    <p class="lead">A natural remedies wellness center and school, nestled in a quiet valley among the foothills of the Colorado Rockies.</p>
+    <div class="ctas"><a class="btn gold" href="#consult">Book a discovery call</a><a class="btn clear" href="#approach">See what a stay includes</a></div>
+   </div>
+  </div>
+  <div class="slide low" role="group" aria-roledescription="slide" aria-label="2 of 4: Care">
+   <img src="images/evnewsletter-88.jpg" style="object-position:center 35%" alt="An Eden Valley nurse caring for a smiling guest during a hydrotherapy bath" loading="lazy">
+   <div class="in">
+    <h2 class="title">Natural therapies, <span>given with care</span></h2>
+    <p class="lead">Hydrotherapy, massage and hyperbaric oxygen throughout your stay, all following a doctor’s plan for your needs.</p>
+    <div class="ctas"><a class="btn gold" href="#consult">Apply online</a><a class="btn clear" href="#stay">See a stay in pictures</a></div>
+   </div>
+  </div>
+  <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Education">
+   <img src="images/evnewsletter-78.jpg" alt="Guests learning together in a full Eden Valley classroom" loading="lazy">
+   <div class="in">
+    <h2 class="title">Education <span>that heals</span></h2>
+    <p class="lead">For more than 60 years, Eden Valley has offered natural health education, from daily health lectures to a 6-month missionary training course.</p>
+    <div class="ctas"><a class="btn gold" href="#programs">Explore our programs</a></div>
+   </div>
+  </div>
+  <div class="slide low" role="group" aria-roledescription="slide" aria-label="4 of 4: Community">
+   <img src="images/mmetp22-113.jpg" style="object-position:center 18%" alt="Two Eden Valley friends sharing a warm hug" loading="lazy">
+   <div class="in">
+    <h2 class="title">Lives <span>transformed</span></h2>
+    <p class="lead">Our mission is to see lives transformed by God’s principles of education and healing.</p>
+    <div class="ctas"><a class="btn gold" href="#consult">Book a discovery call</a><a class="btn clear" href="#story">Read our story</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="arrows">
+  <button type="button" id="prev" aria-label="Previous slide"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+  <button type="button" id="next" aria-label="Next slide"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+ </div>
+</section>
+
+<section class="approach" id="approach">
+ <div class="wrap">
+  <div class="head">
+   <h2>Two weeks to reset.</h2>
+   <div><p>Live on campus with whole-food meals, natural therapies and daily teaching, then keep going with eight weeks of aftercare at home.</p><a href="#stay">See a stay in pictures</a></div>
+  </div>
+
+ </div>
+  <div class="trail pre" id="trail">
+   <svg viewBox="0 0 1240 620" preserveAspectRatio="none" aria-hidden="true">
+    <path class="ridge-far" d="M0 300 L120 250 L210 285 L330 190 L430 250 L520 215 L640 140 L760 230 L860 190 L980 120 L1090 200 L1240 150 L1240 620 L0 620Z"/>
+    <path class="ridge-mid" d="M0 420 C120 380 220 400 330 360 C450 320 540 380 660 350 C780 320 880 330 990 290 C1090 260 1170 270 1240 250 L1240 620 L0 620Z"/>
+    <path class="ridge-near" d="M0 540 C160 510 300 545 470 520 C640 495 780 530 950 500 C1080 478 1170 490 1240 480 L1240 620 L0 620Z"/>
+    <path class="path-bed" d="M-20 495 C50 495 60 470 110 470 C180 470 180 375 250 375 C320 375 320 460 390 460 C460 460 460 335 530 335 C605 335 605 420 680 420 C755 420 755 290 830 290 C905 290 905 370 980 370 C1055 370 1055 225 1130 225"/>
+    <path class="path" d="M-20 495 C50 495 60 470 110 470 C180 470 180 375 250 375 C320 375 320 460 390 460 C460 460 460 335 530 335 C605 335 605 420 680 420 C755 420 755 290 830 290 C905 290 905 370 980 370 C1055 370 1055 225 1130 225"/>
+    <path class="path-draw" id="trail-path" d="M-20 495 C50 495 60 470 110 470 C180 470 180 375 250 375 C320 375 320 460 390 460 C460 460 460 335 530 335 C605 335 605 420 680 420 C755 420 755 290 830 290 C905 290 905 370 980 370 C1055 370 1055 225 1130 225"/>
+   </svg>
+   <ul class="stops" aria-label="What a stay includes">
+    <li style="left:8.87%;top:75.81%" class="stop dn"><span class="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5v7a6 6 0 0 0 12 0V5"/><path d="M16 18v3a5 5 0 0 0 10 0v-2"/><circle cx="26" cy="17" r="2"/></svg></span><div class="lb"><h3>Doctor consultation</h3><p>A plan for your needs.</p></div></li>
+    <li style="left:20.16%;top:60.48%" class="stop up"><span class="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 25c0-10 7-17 18-18-1 11-8 18-18 18z"/><path d="M7 25l9-9"/></svg></span><div class="lb"><h3>Plant-based meals</h3><p>Plus two-day juice fasts.</p></div></li>
+    <li style="left:31.45%;top:74.19%" class="stop dn"><span class="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4s8 8.6 8 14.5a8 8 0 0 1-16 0C8 12.6 16 4 16 4z"/></svg></span><div class="lb"><h3>Hydrotherapy</h3><p>A sauna or fever bath.</p></div></li>
+    <li style="left:42.74%;top:54.03%" class="stop up"><span class="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c2.5-1 4.5-1 7 0s4.5 1 7 0"/><path d="M6 13.5c3.5-1.6 6.5-1.6 10 0s6.5 1.6 10 0"/><path d="M9 25c2.5-1 4.5-1 7 0s4.5 1 7 0"/></svg></span><div class="lb"><h3>Massage therapy</h3><p>Throughout your stay.</p></div></li>
+    <li style="left:54.84%;top:67.74%" class="stop dn"><span class="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/></svg></span><div class="lb"><h3>Hyperbaric oxygen</h3><p>For the cancer and Lyme program.</p></div></li>
+    <li style="left:66.94%;top:46.77%" class="stop up"><span class="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5c4-1.8 8-1.8 12 0v16c-4-1.8-8-1.8-12 0z"/><path d="M28 9.5c-4-1.8-8-1.8-12 0v16c4-1.8 8-1.8 12 0z"/></svg></span><div class="lb"><h3>Health lectures</h3><p>Evidence-based teaching.</p></div></li>
+    <li style="left:79.03%;top:59.68%" class="stop dn"><span class="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 25l7-11 5 7 4-5 8 9"/><circle cx="22" cy="8" r="2.5"/></svg></span><div class="lb"><h3>Exercise &amp; outings</h3><p>Group sessions and a fitness center.</p></div></li>
+    <li style="left:91.13%;top:36.29%" class="stop up home"><span class="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15.5L16 6l11 9.5"/><path d="M8.5 13v13h15V13"/><path d="M16 22.5s-3.5-2.2-3.5-4.6a1.9 1.9 0 0 1 3.5-1 1.9 1.9 0 0 1 3.5 1c0 2.4-3.5 4.6-3.5 4.6z"/></svg></span><div class="lb"><h3>8-week aftercare</h3><p>Support back home.</p></div></li>
+   </ul>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+ <div class="wrap">
+  <h2>Three ways to grow.</h2>
+  <div class="cards">
+   <article class="card">
+    <div class="ph"><img src="images/DSC08129-47.jpg" alt="Rows of plants in the Eden Valley Farm greenhouse" loading="lazy" width="1000" height="625"></div>
+    <div class="bd">
+     <p class="meta">Eden Valley Farm</p>
+     <h3>Agricultural Programs</h3>
+     <p>Hands-on training in organic agriculture and farm management at Eden Valley Farm.</p>
+     <ul>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Farm Soil Science Class, online at your own pace</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Adner’s Secrets of Success Gardener’s Course, online</li>
+     </ul>
+     <a class="btn outline" href="#consult">Visit the farm</a>
+    </div>
+   </article>
+   <article class="card feat">
+    <div class="ph"><img src="images/DSC00559-15.jpg" alt="A guest during a therapy session with an Eden Valley staff member" loading="lazy" width="1000" height="625"></div>
+    <div class="bd">
+     <p class="meta">Live-in &middot; 14 days</p>
+     <h3>Wellness Programs</h3>
+     <p>An immersive 14-day program addressing lifestyle diseases through education and natural therapies.</p>
+     <ul>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Plant-based meals and two-day juice fasts</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Hydrotherapy, massage and hyperbaric oxygen</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Doctor consultation and daily health lectures</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Eight weeks of aftercare back home</li>
+     </ul>
+     <a class="btn gold" href="#consult">Apply online</a>
+    </div>
+   </article>
+   <article class="card">
+    <div class="ph"><img src="images/mmetp22-26.jpg" alt="The Medical Missionary Evangelism Training building at Eden Valley" loading="lazy" width="1000" height="625"></div>
+    <div class="bd">
+     <p class="meta">6-month course</p>
+     <h3>Medical Missionary Evangelism Training</h3>
+     <p>A 6-month course combining natural remedies with evangelism.</p>
+     <ul>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Natural remedies, learned hands&#8209;on</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Training to share health and faith</li>
+     </ul>
+     <a class="btn outline" href="#consult">Apply</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="stay" id="stay">
+ <div class="wrap">
+  <div class="top">
+   <h2>Your stay at Eden Valley</h2>
+   <p>For more than 60 years, Eden Valley has offered natural health education. Our 14-day live-in programs help guests adopt lifestyles that address diabetes, cancer, obesity, and heart disease.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Parts of your stay">
+   <button role="tab" id="tab-0" aria-selected="true" aria-controls="panel" tabindex="0">Meals</button>
+   <button role="tab" id="tab-1" aria-selected="false" aria-controls="panel" tabindex="-1">Therapies</button>
+   <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel" tabindex="-1">Rest</button>
+   <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel" tabindex="-1">Aftercare</button>
+  </div>
+  <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-0">
+   <div class="ph"><img id="st-img" src="images/20250424-DSC00512.jpg" alt="Plant-based breakfast of fruit, nuts and berries" width="1500" height="1125"></div>
+   <div class="tx">
+    <h3 id="st-h">Plant-based meals, made fresh</h3>
+    <p id="st-p">Every meal on campus is plant-based, with two-day juice fasts during the program. You’ll learn how to keep eating this way at home.</p>
+    <ul class="chips" id="st-c"><li>Plant-based meals</li><li>Two-day juice fasts</li></ul>
+   </div>
+  </div>
+  <p class="conds">Programs address <b>cancer, diabetes, heart disease, high blood pressure, arthritis, anxiety &amp; depression, Lyme disease,</b> and <b>weight &amp; stress</b>.</p>
+ </div>
+</section>
+
+<section class="story dark" id="story">
+ <div class="wrap">
+  <blockquote>“Our mission is to see lives transformed by God’s principles of education and healing.”<cite>Eden Valley’s mission</cite></blockquote>
+  <h2 class="sr">Our story</h2>
+  <ol class="line">
+   <li><b class="tnum">1961</b><p>Harold &amp; Effie Grosboll and Pete &amp; Ann Borris set out to start a self-supporting ministry.</p></li>
+   <li><b class="tnum">1962</b><p>Eden Valley is incorporated in a valley west of Loveland already called “Eden Valley.”</p></li>
+   <li><b class="tnum">1982</b><p>The lifestyle center opens for people in health crisis.</p></li>
+   <li><b>Today</b><p>Wellness, farm, missionary school and market, with ministries in many countries.</p></li>
+  </ol>
+  <p class="now">More than <b class="tnum">200 guests</b> come each year to our <b class="tnum">550 acres</b> in the valley, and the work now reaches <b class="tnum">5+ locations</b> worldwide.</p>
+ </div>
+</section>
+
+<section class="consult" id="consult">
+ <div class="wrap">
+  <div class="side">
+   <h2>Book a discovery call</h2>
+   <p>Talk with our team about your health and find the right program for you.</p>
+   <ul class="calls">
+    <li>Lifestyle Center <a class="tnum" href="tel:+19706697730">(970) 669-7730</a></li>
+    <li>Office <a class="tnum" href="tel:+19706671770">(970) 667-1770</a></li>
+    <li>Email <a href="mailto:office@eden-valley.org">office@eden-valley.org</a></li>
+   </ul>
+  </div>
+  <form id="form" novalidate>
+   <label>Full name<input type="text" name="name" required autocomplete="name"><span class="err">Please enter your name.</span></label>
+   <label><span>Phone <small>(optional)</small></span><input type="tel" name="phone" autocomplete="tel"></label>
+   <label class="full">Email<input type="email" name="email" required autocomplete="email"><span class="err">Please enter an email address we can reply to.</span></label>
+   <label class="full">I’m interested in
+    <select name="interest"><option>14-Day Wellness Program</option><option>Agricultural Programs</option><option>Medical Missionary Evangelism Training</option><option>Not sure yet</option></select>
+   </label>
+   <button class="btn pine" type="submit">Request my call</button>
+   <p class="ok" id="ok" role="status">Thank you. Our team will be in touch to set up your call. (Sample form: nothing was sent.)</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="site dark">
+ <div class="wrap">
+  <div class="fgrid">
+   <div><img src="assets/logo-stacked-reverse.png" alt="Eden Valley Institute of Wellness" height="100"><p>A supporting ministry of Seventh-day Adventist laypeople.</p></div>
+   <div><h2>Visit</h2><p>9325 World Mission Dr.</p><p>Loveland, CO 80538</p><p class="tnum">Mon–Thu 8am–5pm</p><p class="tnum">Fri 8am–1pm</p></div>
+   <div><h2>Contact</h2><p>Office <a class="tnum" href="tel:+19706671770">(970) 667-1770</a></p><p>Lifestyle Center <a class="tnum" href="tel:+19706697730">(970) 669-7730</a></p><p><a href="mailto:office@eden-valley.org">office@eden-valley.org</a></p></div>
+   <div><h2>Explore</h2><p><a href="#approach">Your stay</a></p><p><a href="#programs">Programs</a></p><p><a href="#story">Our story</a></p><p><a href="#">Eden Market</a></p><p><a href="#">Donate</a></p></div>
+  </div>
+  <div class="legal"><span>&copy; 2026 Eden Valley Institute of Wellness</span><span>Design concept (Alpine), not the live site</span></div>
+ </div>
+</footer>
+
+<script>
+const CDN='images/';
+const stay=[
+ {img:'20250424-DSC00512.jpg',alt:'Plant-based breakfast of fruit, nuts and berries',h:'Plant-based meals, made fresh',p:'Every meal on campus is plant-based, with two-day juice fasts during the program. You’ll learn how to keep eating this way at home.',c:['Plant-based meals','Two-day juice fasts']},
+ {img:'EVlifestylephoto-631.jpg',alt:'Guest resting in the hyperbaric oxygen chamber',h:'Therapies throughout your stay',p:'Hydrotherapy with a sauna or fever bath, massage therapy, and hyperbaric oxygen for the cancer and Lyme program, all following a doctor’s plan for your needs.',c:['Hydrotherapy','Massage therapy','Hyperbaric oxygen','Doctor consultation']},
+ {img:'20240916-161357_orig.jpg',alt:'Bright guest room with a queen bed',h:'A comfortable room in a quiet valley',p:'Stay on campus in a bright, comfortable room, with group exercise, outings and the fitness center when you’re ready to move.',c:['Comfortable rooms','Exercise & outings','Fitness center']},
+ {img:'DJI_0003.jpg',alt:'Aerial view of the Eden Valley campus among the foothills',h:'Support when you get home',p:'Your two weeks are only the beginning. Eight weeks of aftercare help you keep going with what you learned once you’re back home.',c:['8-week aftercare','Support back home']}
+];
+const tabs=[...document.querySelectorAll('[role=tab]')],panel=document.getElementById('panel');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function setStay(i,focus){
+ const d=stay[i];
+ tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ if(focus)tabs[i].focus();
+ panel.setAttribute('aria-labelledby','tab-'+i);
+ panel.classList.add('swap');
+ setTimeout(()=>{
+  const img=document.getElementById('st-img');img.src=CDN+d.img;img.alt=d.alt;
+  document.getElementById('st-h').textContent=d.h;
+  document.getElementById('st-p').textContent=d.p;
+  const ul=document.getElementById('st-c');ul.replaceChildren(...d.c.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+  panel.classList.remove('swap');
+ },reduce?0:200);
+}
+tabs.forEach((b,i)=>{
+ b.addEventListener('click',()=>setStay(i));
+ b.addEventListener('keydown',e=>{
+  const k={ArrowRight:1,ArrowLeft:-1}[e.key];
+  if(k){e.preventDefault();setStay((i+k+tabs.length)%tabs.length,true)}
+  if(e.key==='Home'){e.preventDefault();setStay(0,true)}
+  if(e.key==='End'){e.preventDefault();setStay(tabs.length-1,true)}
+ });
+});
+function toggleNav(){const n=document.getElementById('nav'),o=n.classList.toggle('open');n.querySelector('.burger').setAttribute('aria-expanded',o)}
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target;
+ if(!f.checkValidity()){f.querySelectorAll('input').forEach(i=>{if(!i.checkValidity())i.classList.add('touched')});const bad=f.querySelector(':invalid');bad&&bad.focus();return}
+ document.getElementById('ok').classList.add('show');f.reset();
+});
+stay.forEach(d=>{const i=new Image();i.src=CDN+d.img});
+
+(function(){
+ const hero=document.getElementById('top'),slides=[...hero.querySelectorAll('.slide')];
+ const DUR=7000;let i=0,t=null,paused=false;
+ function go(n){
+  slides[i].classList.remove('on');
+  i=(n+slides.length)%slides.length;
+  const img=slides[i].querySelector('img');img.loading='eager';
+  slides[i].classList.add('on');
+  schedule();
+ }
+ function schedule(){clearTimeout(t);if(!paused&&!reduce)t=setTimeout(()=>go(i+1),DUR)}
+ function pause(v){paused=v;if(v)clearTimeout(t);else schedule()}
+ document.getElementById('prev').onclick=()=>go(i-1);
+ document.getElementById('next').onclick=()=>go(i+1);
+ hero.addEventListener('mouseenter',()=>pause(true));hero.addEventListener('mouseleave',()=>pause(false));
+ hero.addEventListener('focusin',()=>pause(true));hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget))pause(false)});
+ document.addEventListener('visibilitychange',()=>pause(document.hidden));
+ hero.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+ let x0=null;hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));x0=null});
+ slides.slice(1).forEach(s=>{const im=new Image();im.src=s.querySelector('img').src});
+ schedule();
+})();
+(function(){
+ const trail=document.getElementById('trail'),path=document.getElementById('trail-path');
+ const stops=[...trail.querySelectorAll('.stop')],L=path.getTotalLength();
+ path.style.strokeDasharray=L;path.style.strokeDashoffset=reduce?0:L;
+ if(reduce){trail.classList.remove('pre');return}
+ new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
+  path.style.transition='stroke-dashoffset 2.6s cubic-bezier(.16,1,.3,1)';path.style.strokeDashoffset=0;
+  stops.forEach((s,i)=>{s.style.transitionDelay=(i*.22)+'s'});trail.classList.remove('pre');
+ },{threshold:.35}).observe(trail);
+})();
+
+</script>
+</body>
+</html>
