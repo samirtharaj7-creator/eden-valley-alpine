@@ -157,12 +157,14 @@ nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .panel.swap .tx{opacity:0;transform:translateY(6px)}.panel.swap>img{opacity:0}
 .panel h3{font-size:clamp(28px,2.8vw,40px);color:#fff;margin-bottom:12px}
 .panel p{color:#e6ebdf;font-size:17px;margin-bottom:22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-.chips li{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:14px}
-.conds{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.conds span{font-size:15px;color:var(--mute);margin-right:4px}
-.conds ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-.conds li{padding:7px 14px;border-radius:999px;border:1px solid rgba(38,55,31,.28);color:var(--pine);font-size:14px;font-weight:500;background:var(--paper)}
+.chips{list-style:none;display:grid;grid-template-columns:repeat(2,max-content);gap:10px 32px;font-size:16px;color:#fff}
+.chips li{display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start}
+.chips svg{width:16px;height:16px;margin-top:4px;color:var(--gold)}
+.conds{margin-top:32px;padding-top:24px;border-top:1px solid var(--rule)}
+.conds span{display:block;font-size:15px;color:var(--mute);margin-bottom:14px}
+.conds ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 32px}
+.conds li{display:grid;grid-template-columns:16px 1fr;gap:10px;color:var(--pine);font-size:16px}
+.conds svg{width:16px;height:16px;margin-top:4px;color:var(--eden-dk)}
 
 /* story */
 .dark{background:var(--pine);color:var(--on-pine)}
@@ -227,6 +229,7 @@ footer.site{padding:80px 0 36px;color:var(--on-pine-mute);font-size:15px;border-
  .stay .top,.consult .wrap{grid-template-columns:1fr;gap:40px}
  .cards{grid-template-columns:1fr;max-width:600px}
  .panel{aspect-ratio:4/3}
+ .conds ul{grid-template-columns:repeat(3,minmax(0,1fr))}
  .panel .tx{padding:32px;max-width:480px}
  .line{grid-template-columns:repeat(2,1fr);row-gap:56px}
  .line:before{display:none}
@@ -244,6 +247,8 @@ footer.site{padding:80px 0 36px;color:var(--on-pine-mute);font-size:15px;border-
  nav.open ul a{display:block;padding:14px 0;border-bottom:1px solid var(--rule);background:none}
 }
 @media (max-width:760px){
+ .conds ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+ .chips{grid-template-columns:1fr;gap:8px}
  .panel{aspect-ratio:4/5}
  .panel{aspect-ratio:3/4}
  .panel:after{background:linear-gradient(0deg,rgba(20,31,15,.94) 0%,rgba(20,31,15,.8) 50%,rgba(20,31,15,.25) 80%,rgba(20,31,15,0) 100%)}
@@ -422,10 +427,10 @@ footer.site{padding:80px 0 36px;color:var(--on-pine-mute);font-size:15px;border-
    <div class="tx">
     <h3 id="st-h">Plant-based meals, made fresh</h3>
     <p id="st-p">Every meal on campus is plant-based, with two-day juice fasts during the program. You’ll learn how to keep eating this way at home.</p>
-    <ul class="chips" id="st-c"><li>Plant-based meals</li><li>Two-day juice fasts</li></ul>
+    <ul class="chips" id="st-c"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Plant-based meals</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Two-day juice fasts</li></ul>
    </div>
   </div>
-  <div class="conds"><span>Programs address</span><ul><li>Cancer</li><li>Diabetes</li><li>Heart disease</li><li>High blood pressure</li><li>Arthritis</li><li>Anxiety &amp; depression</li><li>Lyme disease</li><li>Weight &amp; stress</li></ul></div>
+  <div class="conds"><span>Programs address</span><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Cancer</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Diabetes</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Heart disease</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>High blood pressure</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Arthritis</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Anxiety &amp; depression</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Lyme disease</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Weight &amp; stress</li></ul></div>
  </div>
 </section>
 
@@ -501,7 +506,7 @@ function setStay(i,focus){
   const img=document.getElementById('st-img');img.src=CDN+d.img;img.alt=d.alt;
   document.getElementById('st-h').textContent=d.h;
   document.getElementById('st-p').textContent=d.p;
-  const ul=document.getElementById('st-c');ul.replaceChildren(...d.c.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+  const ul=document.getElementById('st-c'),ck=ul.querySelector('svg');ul.replaceChildren(...d.c.map(t=>{const li=document.createElement('li');li.append(ck.cloneNode(true),t);return li}));
   panel.classList.remove('swap');
  },reduce?0:200);
 }
