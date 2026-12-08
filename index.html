@@ -535,19 +535,20 @@ stay.forEach(d=>{const i=new Image();i.src=CDN+d.img});
  const stops=[...trail.querySelectorAll('.stop')],L=path.getTotalLength();
  path.style.strokeDasharray=L;path.style.strokeDashoffset=reduce?0:L;
  if(reduce){trail.classList.remove('pre');return}
- // the line follows the scroll: it starts as the trail comes into view and is
- // complete once the whole valley is on screen; each stop appears as the line reaches it
+ // the line plays by itself once most of the valley is on screen;
+ // each stop appears as the line reaches it
  const at=stops.map(st=>{const x=parseFloat(st.style.left)/100*1240;let lo=0,hi=L;
   for(let k=0;k<24;k++){const m=(lo+hi)/2;if(path.getPointAtLength(m).x<x)lo=m;else hi=m}return lo/L});
- let ticking=false;
- function draw(){ticking=false;const r=trail.getBoundingClientRect(),vh=innerHeight;
-  // the path runs from 80% down the drawing (start) up to 36% (home)
-  const start=vh*.98-r.height*.8;let end=vh*.4-r.height*.36;if(start-end<200)end=start-200;
-  const p=Math.max(0,Math.min(1,(start-r.top)/(start-end)));
-  path.style.strokeDashoffset=L*(1-p);
-  stops.forEach((st,i)=>st.classList.toggle('on',p>=at[i]-.01))}
- addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(draw)}},{passive:true});
- addEventListener('resize',draw);draw();
+ const DUR=3600,ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+ function play(){const t0=performance.now();
+  (function step(now){const p=ease(Math.min(1,(now-t0)/DUR));
+   path.style.strokeDashoffset=L*(1-p);
+   stops.forEach((st,i)=>{if(p>=at[i]-.01)st.classList.add('on')});
+   if(p<1)requestAnimationFrame(step)})(t0)}
+ const seen=new IntersectionObserver(e=>{const r=e[0];if(!r.isIntersecting)return;
+  const vis=r.intersectionRect.height/Math.min(r.boundingClientRect.height,innerHeight);
+  if(vis<.9)return;seen.disconnect();play()},{threshold:[.2,.4,.6,.7,.8,.9,1]});
+ seen.observe(trail);
 })();
 
 </script>
